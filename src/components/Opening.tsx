@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Starfield from './Starfield';
 import ButterflyField from './ButterflyField';
@@ -16,14 +16,21 @@ export default function Opening({ onBegin, onRevealed }: OpeningProps) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [gone, setGone] = useState(false);
   const reduced = useReducedMotion();
+  const prevOverflow = useRef('');
 
+  // lock the page while the opening is on screen…
   useEffect(() => {
-    const prev = document.body.style.overflow;
+    prevOverflow.current = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = prevOverflow.current;
     };
   }, []);
+
+  // …and hand scrolling back as soon as the veil lifts
+  useEffect(() => {
+    if (gone) document.body.style.overflow = prevOverflow.current || '';
+  }, [gone]);
 
   const begin = useCallback(() => {
     if (phase !== 'idle') return;
