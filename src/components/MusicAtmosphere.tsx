@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMusic } from '../lib/music';
 import { live } from '../lib/audio';
-import ButterflyField from './ButterflyField';
 import Petals from './Petals';
 
 /** Golden motes that drift upward, breathing with the music. */
@@ -106,7 +105,6 @@ export default function MusicAtmosphere() {
         >
           <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_100%,rgba(240,220,180,0.10),transparent_60%),radial-gradient(70%_60%_at_20%_10%,rgba(246,201,213,0.07),transparent_65%)]" />
           <Motes />
-          <ButterflyField count={3} sizeRange={[9, 16]} speed={0.6} opacity={0.6} trails avoidCenter={0.44} />
           <Petals count={8} tone="champagne" className="opacity-60" />
         </motion.div>
       )}

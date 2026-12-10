@@ -75,14 +75,29 @@ export default function ButterflyField({
     resize();
 
     const sizeScale = Math.min(1, Math.max(0.62, w / 900));
+    const zonesNow = () =>
+      avoidZones?.length
+        ? avoidZones
+        : avoidCenter
+          ? [{ x: w / 2, y: h * 0.46, r: Math.min(w, h) * avoidCenter }]
+          : [];
+    const insideZone = (x: number, y: number) =>
+      zonesNow().some((z) => (x - z.x) ** 2 + (y - z.y) ** 2 < (z.r * 0.92) ** 2);
+
     const spawn = () => {
       const fx = focus === 'auto' ? w * 0.5 : focus.x;
       const fy = focus === 'auto' ? h * 0.45 : focus.y;
       while (butterflies.length < total) {
+        let px = rand(0.1, 0.9) * w;
+        let py = rand(0.15, 0.85) * h;
+        for (let tries = 0; tries < 24 && insideZone(px, py); tries++) {
+          px = rand(0.06, 0.94) * w;
+          py = rand(0.08, 0.92) * h;
+        }
         butterflies.push(
           new Butterfly({
-            x: rand(0.1, 0.9) * w,
-            y: rand(0.15, 0.85) * h,
+            x: px,
+            y: py,
             size: rand(sizeRange[0], sizeRange[1]) * sizeScale,
             palette: palettes[Math.floor(Math.random() * palettes.length)],
             bounds: { w, h },

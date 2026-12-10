@@ -100,9 +100,10 @@ export default function Hero({ started }: { started: boolean }) {
         {/* portrait */}
         <motion.div
           style={reduced ? undefined : { y }}
-          className="relative order-1 mx-auto w-full max-w-[19rem] sm:max-w-[26rem] lg:order-2 lg:max-w-[30rem]"
+          className="relative order-1 mx-auto w-full max-w-[21rem] sm:max-w-[26rem] lg:order-2 lg:max-w-[30rem]"
         >
-          <div className="relative">
+          <div className="relative p-3 sm:p-8">
+            <div className="relative">
             {/* aura */}
             <div className="portrait-aura pointer-events-none absolute -inset-10 -z-10 rounded-[50%] bg-[radial-gradient(circle,rgba(246,201,213,0.26),rgba(203,185,236,0.10)_45%,transparent_70%)] blur-2xl" />
             <motion.div
@@ -148,13 +149,14 @@ export default function Hero({ started }: { started: boolean }) {
                 <span className="font-script text-2xl text-blush/70">Her</span>
               </figcaption>
             </motion.figure>
+            </div>
 
             <ButterflyField
               count={7}
               sizeRange={[9, 17]}
-              focusPull={0.3}
+              focusPull={0.26}
               focus="auto"
-              avoidCenter={0.38}
+              avoidCenter={0.46}
               speed={0.85}
               delay={started ? 1400 : 99999}
               className="z-20"

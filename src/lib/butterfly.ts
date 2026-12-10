@@ -119,7 +119,7 @@ export class Butterfly {
       const dy = this.y - z.y;
       const d = Math.hypot(dx, dy) || 1;
       if (d < z.r) {
-        const f = (1 - d / z.r) * 150;
+        const f = (1 - d / z.r) * 420;
         ax += (dx / d) * f;
         ay += (dy / d) * f;
       }
