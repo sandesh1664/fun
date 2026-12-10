@@ -65,7 +65,7 @@ export default function MemoryFilm() {
               <video
                 ref={videoRef}
                 src={src}
-                poster="/images/gallery-2.jpg"
+                poster={`${import.meta.env.BASE_URL}images/gallery-2.jpg`}
                 playsInline
                 preload="metadata"
                 controls={playing}
