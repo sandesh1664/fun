@@ -53,7 +53,7 @@ export default function Nurse() {
               <div className="relative overflow-hidden rounded-[7rem_7rem_24px_24px] sm:rounded-[8.5rem_8.5rem_26px_26px] border border-white/70 bg-white/60 p-2 shadow-[0_40px_80px_-40px_rgba(90,40,70,0.45)]">
                 <div className="overflow-hidden rounded-[6.6rem_6.6rem_20px_20px] sm:rounded-[8.1rem_8.1rem_22px_22px]">
                   <img
-                    src="/images/nurse-portrait.jpg"
+                    src={`${import.meta.env.BASE_URL}images/nurse-portrait.jpg`}
                     alt="Her portrait, softly lit — a warm, kind smile"
                     width={1000}
                     height={1000}
