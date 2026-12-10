@@ -127,7 +127,7 @@ export default function ButterflyGarden() {
 
             <div className="absolute inset-[15%] overflow-hidden rounded-full border border-white/20 bg-plum/50 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)]">
               <img
-                src="/images/gallery-4.jpg"
+                src={`${import.meta.env.BASE_URL}images/gallery-4.jpg`}
                 alt="Her portrait in the butterfly garden"
                 width={1150}
                 height={1150}
