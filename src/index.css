@@ -1,0 +1,345 @@
+@import '@fontsource/cormorant-garamond/300.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/manrope/300.css';
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/great-vibes/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --c-midnight: #0d0616;
+    --c-plum: #1a0b26;
+    --c-blush: #f6c9d5;
+    --c-rosegold: #e3b3a6;
+    --c-lavender: #cbb9ec;
+    --c-pearl: #fdf7f4;
+    --c-champagne: #f0dcb4;
+    --glow: 0 0 60px rgba(246, 201, 213, 0.28);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--c-midnight);
+  }
+
+  body {
+    margin: 0;
+    background: var(--c-midnight);
+    color: var(--c-pearl);
+    font-family: theme('fontFamily.body');
+    font-weight: 300;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(246, 201, 213, 0.3);
+    color: #fff;
+  }
+
+  /* Custom, un-intrusive scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #120820;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7d5a86, #cbb9ec);
+    border-radius: 99px;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--c-champagne);
+    outline-offset: 4px;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-body text-[10px] sm:text-[11px] font-medium uppercase text-champagne/80;
+    letter-spacing: 0.42em;
+  }
+
+  .display {
+    @apply font-display font-light leading-[0.95];
+  }
+
+  .glass {
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(255, 255, 255, 0.035) 48%,
+      rgba(255, 255, 255, 0.07) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow:
+      0 30px 80px -40px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .gold-text {
+    background: linear-gradient(100deg, #f7e6c4 0%, #e3b3a6 38%, #f6c9d5 62%, #f7e6c4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .pearl-text {
+    background: linear-gradient(180deg, #fffaf7 0%, #f7dfe6 55%, #dcc6e6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .rule {
+    @apply h-px w-16 bg-gradient-to-r from-transparent via-champagne/70 to-transparent;
+  }
+
+  .btn-magic {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.95rem 1.45rem;
+    border-radius: 999px;
+    font-family: theme('fontFamily.body');
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #2a1020;
+    background: linear-gradient(120deg, #ffe9ef 0%, #f6c9d5 40%, #e9c9bb 70%, #f7e6c4 100%);
+    box-shadow:
+      0 18px 50px -18px rgba(246, 201, 213, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition:
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.4s ease;
+    cursor: pointer;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .btn-magic::after {
+    content: '';
+    position: absolute;
+    inset: -40% -60%;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.8) 50%, transparent 65%);
+    transform: translateX(-80%) rotate(6deg);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: -1;
+  }
+
+  @media (min-width: 640px) {
+    .btn-magic {
+      padding: 1.05rem 2.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+    }
+  }
+
+  .btn-magic:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow:
+      0 26px 70px -20px rgba(246, 201, 213, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .btn-magic:hover::after {
+    transform: translateX(70%) rotate(6deg);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 font-body text-[10px] font-medium uppercase text-pearl/80;
+    letter-spacing: 0.3em;
+    backdrop-filter: blur(12px);
+    transition:
+      border-color 0.4s ease,
+      color 0.4s ease,
+      background 0.4s ease;
+  }
+  .btn-ghost:hover {
+    @apply border-champagne/60 bg-white/[0.06] text-pearl;
+  }
+
+  .noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    z-index: 3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+  }
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .animate-float-slow {
+    animation: floatY 14s ease-in-out infinite;
+  }
+  .animate-shimmer {
+    background-size: 220% 100%;
+    animation: shimmer 9s linear infinite;
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -60% 50%;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes driftGlow {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+  }
+}
+
+@keyframes bloomSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bloom-spin {
+  animation: bloomSpin 90s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom-spin {
+    animation: none;
+  }
+}
+
+/* The portrait warms up when the song is playing */
+.hero-portrait,
+.portrait-aura {
+  transition:
+    box-shadow 2.4s ease,
+    opacity 2.4s ease,
+    transform 2.4s ease;
+}
+
+.music-on .hero-portrait {
+  box-shadow:
+    0 60px 150px -50px rgba(246, 201, 213, 0.55),
+    0 0 0 1px rgba(240, 220, 180, 0.35) inset;
+}
+
+.music-on .portrait-aura {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* volume slider */
+.music-range {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+.music-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  width: 10px;
+  border-radius: 999px;
+  background: #fdf7f4;
+  box-shadow: 0 0 10px rgba(255, 240, 230, 0.9);
+  cursor: pointer;
+}
+.music-range::-moz-range-thumb {
+  height: 10px;
+  width: 10px;
+  border: none;
+  border-radius: 999px;
+  background: #fdf7f4;
+  box-shadow: 0 0 10px rgba(255, 240, 230, 0.9);
+  cursor: pointer;
+}
