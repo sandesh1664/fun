@@ -3,8 +3,8 @@ export const hero = {
   title: 'Some Beauty Needs No Introduction.',
   support:
     'A beautiful soul, a caring heart, and a smile that deserves its own little universe.',
-  image: '/images/hero-portrait.jpg',
-  lqip: '/images/hero-blur.jpg',
+  image: `${import.meta.env.BASE_URL}images/hero-portrait.jpg`,
+  lqip: `${import.meta.env.BASE_URL}images/hero-blur.jpg`,
 };
 
 export const nurse = {
@@ -29,7 +29,7 @@ export interface GalleryItem {
 
 export const gallery: GalleryItem[] = [
   {
-    src: '/images/gallery-1.jpg',
+    src: `${import.meta.env.BASE_URL}images/gallery-1.jpg`,
     title: 'The Golden Hour Smile',
     label: 'Editorial I',
     caption: 'The kind of smile that turns an ordinary afternoon into a memory.',
@@ -38,7 +38,7 @@ export const gallery: GalleryItem[] = [
     grade: 'from-champagne/25 to-rosegold/10',
   },
   {
-    src: '/images/gallery-2.jpg',
+    src: `${import.meta.env.BASE_URL}images/gallery-2.jpg`,
     title: 'A Quiet Kind of Grace',
     label: 'Editorial II',
     caption: 'Soft light, softer heart. Some people simply glow.',
@@ -47,7 +47,7 @@ export const gallery: GalleryItem[] = [
     grade: 'from-lavender/25 to-blush/10',
   },
   {
-    src: '/images/gallery-3.jpg',
+    src: `${import.meta.env.BASE_URL}images/gallery-3.jpg`,
     title: 'Eyes Full of Kindness',
     label: 'Editorial III',
     caption: 'Look closely — that is what gentleness looks like.',
@@ -56,7 +56,7 @@ export const gallery: GalleryItem[] = [
     grade: 'from-blush/30 to-plum/10',
   },
   {
-    src: '/images/gallery-4.jpg',
+    src: `${import.meta.env.BASE_URL}images/gallery-4.jpg`,
     title: 'The Girl in the Morning Light',
     label: 'Editorial IV',
     caption: 'Pearl-white mornings, and her quiet warmth in the middle of it.',
@@ -65,7 +65,7 @@ export const gallery: GalleryItem[] = [
     grade: 'from-pearl/25 to-lavender/10',
   },
   {
-    src: '/images/gallery-5.jpg',
+    src: `${import.meta.env.BASE_URL}images/gallery-5.jpg`,
     title: 'Her Little Universe',
     label: 'Editorial V',
     caption: 'Every frame of her feels like the cover of a story worth reading.',
